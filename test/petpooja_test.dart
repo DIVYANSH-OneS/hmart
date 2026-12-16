@@ -99,7 +99,6 @@ void main() {
     testWidgets('customer storefront renders without wholesale cost leaks and PIN unlocks owner mode', (tester) async {
       final repo = LocalMartRepository();
       final store = MartStore(repository: repo);
-      addTearDown(store.dispose);
 
       await tester.pumpWidget(PetPoojaApp(store: store));
       await tester.pumpAndSettle();

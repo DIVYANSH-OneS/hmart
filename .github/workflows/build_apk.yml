@@ -28,10 +28,11 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Analyze & Run Tests
-        run: |
-          flutter analyze
-          flutter test
+      - name: Analyze code
+        run: flutter analyze
+
+      - name: Run tests
+        run: flutter test
 
       - name: Build Release APK
         env:

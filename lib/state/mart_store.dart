@@ -32,6 +32,7 @@ class MartStore extends ChangeNotifier {
     _loadSavedCartAndProfile();
     _productsSub = _repository.watchProducts().listen(
       (items) {
+        if (_isDisposed) return;
         _products = items;
         _isLoading = false;
         _syncError = null;
@@ -39,6 +40,7 @@ class MartStore extends ChangeNotifier {
         notifyListeners();
       },
       onError: (Object error) {
+        if (_isDisposed) return;
         _isLoading = false;
         _syncError = error.toString();
         notifyListeners();
@@ -47,6 +49,7 @@ class MartStore extends ChangeNotifier {
 
     _ordersSub = _repository.watchOrders().listen(
       (items) {
+        if (_isDisposed) return;
         _orders = items;
         notifyListeners();
       },
@@ -79,6 +82,7 @@ class MartStore extends ChangeNotifier {
   String _savedStudentName = '';
   String _savedBlock = AppConfig.hostelBlocks.first;
   String _savedRoomNumber = '';
+  bool _isDisposed = false;
 
   bool get isCloudSynced => _repository.isCloudSynced;
   bool get isLoading => _isLoading;
@@ -329,6 +333,8 @@ class MartStore extends ChangeNotifier {
 
   @override
   void dispose() {
+    if (_isDisposed) return;
+    _isDisposed = true;
     _productsSub?.cancel();
     _ordersSub?.cancel();
     _repository.dispose();
