@@ -48,9 +48,11 @@ class _OwnerPinDialogState extends State<OwnerPinDialog> {
         children: [
           Icon(Icons.lock_outline_rounded, color: AppTheme.primary),
           SizedBox(width: 8),
-          Text(
-            'Owner Access',
-            style: TextStyle(fontWeight: FontWeight.w800),
+          Expanded(
+            child: Text(
+              'Owner Access',
+              style: TextStyle(fontWeight: FontWeight.w800),
+            ),
           ),
         ],
       ),

@@ -577,13 +577,16 @@ class _OwnerAdminScreenState extends State<OwnerAdminScreen>
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      'Subtotal ${AppConfig.formatInr(order.subtotal)} • Delivery ${order.deliveryFee <= 0 ? 'FREE' : AppConfig.formatInr(order.deliveryFee)}',
-                      style: const TextStyle(
-                        fontSize: 12.5,
-                        color: AppTheme.muted,
+                    Expanded(
+                      child: Text(
+                        'Subtotal ${AppConfig.formatInr(order.subtotal)} • Delivery ${order.deliveryFee <= 0 ? 'FREE' : AppConfig.formatInr(order.deliveryFee)}',
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          color: AppTheme.muted,
+                        ),
                       ),
                     ),
+                    const SizedBox(width: 8),
                     Text(
                       'Total ${AppConfig.formatInr(order.total)}',
                       style: const TextStyle(

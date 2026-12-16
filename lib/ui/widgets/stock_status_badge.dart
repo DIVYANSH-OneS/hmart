@@ -47,12 +47,16 @@ class StockStatusBadge extends StatelessWidget {
         children: [
           Icon(icon, size: compact ? 12 : 13, color: fg),
           const SizedBox(width: 4),
-          Text(
-            status.label,
-            style: TextStyle(
-              color: fg,
-              fontSize: compact ? 11 : 11.5,
-              fontWeight: FontWeight.w700,
+          Flexible(
+            child: Text(
+              status.label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: fg,
+                fontSize: compact ? 11 : 11.5,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ],
