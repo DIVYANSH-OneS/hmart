@@ -38,7 +38,7 @@ android {
 
     defaultConfig {
         applicationId = "com.mitaliindustries.petpooja"
-        minSdk = 21
+        minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutterVersionCode.toInteger()
         versionName = flutterVersionName
