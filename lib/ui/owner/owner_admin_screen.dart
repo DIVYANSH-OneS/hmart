@@ -68,6 +68,7 @@ class _OwnerAdminScreenState extends State<OwnerAdminScreen>
       await CsvExportService.shareBuyListCsv(products);
     } catch (_) {
       if (!mounted) return;
+      final messenger = ScaffoldMessenger.of(context);
       final csv = CsvExportService.generateBuyListCsv(products);
       await showDialog<void>(
         context: context,
@@ -88,10 +89,10 @@ class _OwnerAdminScreenState extends State<OwnerAdminScreen>
                 await Clipboard.setData(ClipboardData(text: csv));
                 if (ctx.mounted) {
                   Navigator.of(ctx).pop();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('CSV copied to clipboard!')),
-                  );
                 }
+                messenger.showSnackBar(
+                  const SnackBar(content: Text('CSV copied to clipboard!')),
+                );
               },
               child: const Text('Copy CSV'),
             ),
@@ -994,7 +995,7 @@ class _SkuEditorSheetState extends State<_SkuEditorSheet> {
               ),
               const SizedBox(height: 10),
               DropdownButtonFormField<ProductCategory>(
-                value: _category,
+                initialValue: _category,
                 decoration: const InputDecoration(labelText: 'Category'),
                 items: ProductCategory.values
                     .map(
@@ -1058,7 +1059,7 @@ class _SkuEditorSheetState extends State<_SkuEditorSheet> {
               ),
               const SizedBox(height: 10),
               DropdownButtonFormField<StockStatus>(
-                value: _status,
+                initialValue: _status,
                 decoration: const InputDecoration(labelText: 'Stock Status'),
                 items: StockStatus.values
                     .map(

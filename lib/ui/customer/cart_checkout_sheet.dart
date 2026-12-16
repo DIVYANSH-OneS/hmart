@@ -65,9 +65,11 @@ class _CartCheckoutSheetState extends State<CartCheckoutSheet> {
       final launched = await WhatsAppService.launchOrder(order);
       if (!mounted) return;
 
+      final messenger = ScaffoldMessenger.of(context);
+      final rootContext = Navigator.of(context, rootNavigator: true).context;
       Navigator.of(context).pop();
       if (launched) {
-        ScaffoldMessenger.of(context).showSnackBar(
+        messenger.showSnackBar(
           SnackBar(
             content: Text(
               'Order ${order.id} saved! Opening WhatsApp to confirm.',
@@ -75,8 +77,8 @@ class _CartCheckoutSheetState extends State<CartCheckoutSheet> {
             backgroundColor: AppTheme.readyGreen,
           ),
         );
-      } else {
-        await _showFallbackMessageDialog(context, order);
+      } else if (rootContext.mounted) {
+        await _showFallbackMessageDialog(rootContext, messenger, order);
       }
     } catch (e) {
       if (!mounted) return;
@@ -95,6 +97,7 @@ class _CartCheckoutSheetState extends State<CartCheckoutSheet> {
 
   static Future<void> _showFallbackMessageDialog(
     BuildContext context,
+    ScaffoldMessengerState messenger,
     HostelOrder order,
   ) async {
     final formatted = WhatsAppService.formatOrderMessage(order);
@@ -134,10 +137,10 @@ class _CartCheckoutSheetState extends State<CartCheckoutSheet> {
               await Clipboard.setData(ClipboardData(text: formatted));
               if (ctx.mounted) {
                 Navigator.of(ctx).pop();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Order message copied!')),
-                );
               }
+              messenger.showSnackBar(
+                const SnackBar(content: Text('Order message copied!')),
+              );
             },
             child: const Text('Copy Message'),
           ),
@@ -398,7 +401,7 @@ class _CartCheckoutSheetState extends State<CartCheckoutSheet> {
                                     ),
                                     const SizedBox(height: 12),
                                     DropdownButtonFormField<String>(
-                                      value: _selectedBlock,
+                                      initialValue: _selectedBlock,
                                       isExpanded: true,
                                       decoration: const InputDecoration(
                                         labelText: 'Hostel Block *',
